@@ -3,6 +3,15 @@
   <url><loc>https://ecobud-app.vercel.app/</loc><lastmod>2026-11-13</lastmod><priority>1.0</priority></url>
   <url><loc>https://ecobud-app.vercel.app/register</loc><lastmod>2026-11-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://ecobud-app.vercel.app/login</loc><lastmod>2026-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/dashboard</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/add</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/history</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/budget</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/recurrences</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/recap</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/account</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ecobud-app.vercel.app/help/install</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
   <url><loc>https://ecobud-app.vercel.app/privacy</loc><lastmod>2026-10-17</lastmod><priority>0.4</priority></url>
   <url><loc>https://ecobud-app.vercel.app/legal</loc><lastmod>2026-10-17</lastmod><priority>0.3</priority></url>
 </urlset>

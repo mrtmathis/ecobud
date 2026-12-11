@@ -55,7 +55,11 @@ L'application est disponible **en français et en anglais**. Elle est **responsi
 
 La page d'accueil des visiteurs présente l'appli avec une **vidéo de 30 secondes** en boucle, sans son. Elle existe en 12 versions (3 thèmes, 2 langues, format large ou vertical pour les téléphones) : le visiteur voit celle de son thème et de sa langue, et une seule est téléchargée. Elle ne se charge qu'en arrivant près d'elle, se met en pause hors de l'écran, a un bouton pause, et ne démarre pas seule si le téléphone demande de limiter les animations.
 
-**Référencement** : les pages publiques (accueil, inscription, connexion, confidentialité, mentions légales) ont chacune leur titre, dans la langue choisie, et sont listées dans `sitemap.xml`. `robots.txt` demande aux moteurs de recherche de ne pas visiter l'espace connecté. Un lien partagé (messagerie, réseaux sociaux) s'affiche avec une image d'aperçu, un titre et une description.
+### Aide
+
+Une page **Aide** (`/help`), dans le menu « Plus » et en pied de page pour les visiteurs, explique chaque partie de l'appli : tableau de bord, ajout d'une dépense, historique, budget, récurrences, récap, compte et installation. Chaque partie a sa vignette. En cliquant, on voit une courte vidéo de démonstration, les étapes écrites, puis un bouton « J'y vais » vers la page concernée (ou vers l'inscription pour un visiteur). Un bouton « ? » à côté du titre de chaque page mène directement au bon tutoriel. Les 96 vidéos (8 parties, 3 thèmes, 2 langues, format PC ou téléphone) suivent le thème et la langue de l'utilisateur, et sont enregistrées sur un compte de démonstration fictif. La partie « Ma banque » n'a pas de tutoriel, car elle n'est ouverte qu'au compte du développeur.
+
+**Référencement** : les pages publiques (accueil, inscription, connexion, aide, confidentialité, mentions légales) ont chacune leur titre, dans la langue choisie, et sont listées dans `sitemap.xml`. `robots.txt` demande aux moteurs de recherche de ne pas visiter l'espace connecté. Un lien partagé (messagerie, réseaux sociaux) s'affiche avec une image d'aperçu, un titre et une description.
 
 ### Langues
 
@@ -181,6 +185,7 @@ Sans lien avec la banque, les chiffres ne sont justes que si l'utilisateur pense
 - [ ] Récap hebdomadaire par e-mail
 - [ ] Scan de ticket
 - [x] Statistiques : comparaison avec le mois précédent à la même date
+- [x] Page d'aide avec un tutoriel vidéo et les étapes pour chaque partie de l'appli
 - [ ] Export CSV
 
 ## Stack technique
