@@ -43,6 +43,12 @@ const paths = {
   bell: <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" />,
   play: <path d="M7 4.5v15l12-7.5z" />,
   pause: <path d="M8 5v14M16 5v14" />,
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />
+    </>
+  ),
 };
 
 export default function Icon({ name, size = 22 }) {

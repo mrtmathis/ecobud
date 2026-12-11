@@ -6,6 +6,7 @@ import { categoryColor } from '../categories.js';
 import { dayParts, formatCents, inDays } from '../format.js';
 import { errorMessage } from '../messages.js';
 import Icon from '../components/Icon.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 export default function Recurrences() {
   const { t } = useTranslation();
@@ -42,7 +43,10 @@ export default function Recurrences() {
   return (
     <main>
       <div className="page-head">
-        <h1>{t('recurrences.title')}</h1>
+        <div className="page-title">
+          <h1>{t('recurrences.title')}</h1>
+          <HelpLink topic="recurrences" />
+        </div>
         <Link to="/recurrences/new" className="btn">
           <Icon name="plus" size={18} /> {t('recurrences.add')}
         </Link>

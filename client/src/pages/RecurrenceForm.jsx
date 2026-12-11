@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { categoryColor, useCategories } from '../categories.js';
 import { centsToInput, parseAmount, today } from '../format.js';
 import { errorMessage } from '../messages.js';
+import HelpLink from '../components/HelpLink.jsx';
 
 // Translation key for each field the API can reject
 const fieldMessages = {
@@ -87,7 +88,10 @@ export default function RecurrenceForm() {
   return (
     <main>
       <div className="page-head">
-        <h1>{id ? t('recurrenceForm.editTitle') : t('recurrenceForm.newTitle')}</h1>
+        <div className="page-title">
+          <h1>{id ? t('recurrenceForm.editTitle') : t('recurrenceForm.newTitle')}</h1>
+          <HelpLink topic="recurrences" />
+        </div>
       </div>
       <form onSubmit={submit} className="form-grid">
         <fieldset className="segmented">

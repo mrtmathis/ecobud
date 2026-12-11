@@ -8,6 +8,7 @@ import { formatCents, formatMonth, thisMonth } from '../format.js';
 import { errorMessage } from '../messages.js';
 import Icon from '../components/Icon.jsx';
 import RecapHero from '../components/RecapHero.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 // Last finished month, "YYYY-MM"
 function lastMonth() {
@@ -23,7 +24,10 @@ export default function Recap() {
   return (
     <main className="recap">
       <div className="page-head">
-        <h1>{t('recap.title')}</h1>
+        <div className="page-title">
+          <h1>{t('recap.title')}</h1>
+          <HelpLink topic="recap" />
+        </div>
         <div className="field">
           <label htmlFor="month">{t('common.month')}</label>
           <input

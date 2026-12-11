@@ -13,10 +13,11 @@ export default function GuestLayout() {
         <Brand />
         <LanguageToggle className="btn-ghost" />
       </header>
-      <div className={pathname === '/' ? 'guest-body wide' : 'guest-body'}>
+      <div className={pathname === '/' || pathname.startsWith('/help') ? 'guest-body wide' : 'guest-body'}>
         <Outlet />
       </div>
       <footer className="guest-foot">
+        <Link to="/help">{t('help.title')}</Link>
         <Link to="/privacy">{t('legal.privacyTitle')}</Link>
         <Link to="/legal">{t('legal.legalTitle')}</Link>
       </footer>

@@ -26,6 +26,8 @@ const DataReport = lazy(() => import('./pages/DataReport.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
 const Privacy = lazy(() => import('./pages/Privacy.jsx'));
 const BankReview = lazy(() => import('./pages/BankReview.jsx'));
+const Help = lazy(() => import('./pages/Help.jsx'));
+const HelpTopic = lazy(() => import('./pages/HelpTopic.jsx'));
 
 // A new form when switching between "add an expense" and "add an income" in the menu
 function NewTransaction() {
@@ -61,10 +63,20 @@ function PageTitle() {
       '/forgot-password': `${t('forgot.title')} · EcoBud`,
       '/privacy': `${t('legal.privacyTitle')} · EcoBud`,
       '/legal': `${t('legal.legalTitle')} · EcoBud`,
+      '/help': `${t('help.title')} · EcoBud`,
     };
-    document.title = titles[pathname] || 'EcoBud';
-  }, [pathname, t, i18n.language]);
+    const topic = pathname.match(/^\/help\/([a-z]+)$/)?.[1];
+    const topicTitle = topic && i18n.exists(`help.topics.${topic}.title`) && `${t(`help.topics.${topic}.title`)} · ${t('help.title')} · EcoBud`;
+    document.title = titles[pathname] || topicTitle || 'EcoBud';
+  }, [pathname, t, i18n, i18n.language]);
   return null;
+}
+
+// The help is public: inside the app frame when logged in, in the visitor frame otherwise
+function HelpLayout() {
+  const { user, loading } = useAuth();
+  if (loading) return <Loading />;
+  return user ? <AppLayout /> : <GuestLayout />;
 }
 
 // Opened without internet: a clear message instead of the login page
@@ -97,6 +109,10 @@ export default function App() {
                   <Route path="/legal" element={<Legal />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="*" element={<NotFound />} />
+                </Route>
+                <Route element={<HelpLayout />}>
+                  <Route path="/help" element={<Help />} />
+                  <Route path="/help/:topic" element={<HelpTopic />} />
                 </Route>
                 <Route
                   path="/welcome"

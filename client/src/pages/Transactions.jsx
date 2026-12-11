@@ -6,6 +6,7 @@ import { categoryColor, useCategories } from '../categories.js';
 import { formatCents, formatDay, formatMonth, thisMonth } from '../format.js';
 import { errorMessage } from '../messages.js';
 import Icon from '../components/Icon.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 export default function Transactions() {
   const { t } = useTranslation();
@@ -62,7 +63,10 @@ export default function Transactions() {
   return (
     <main>
       <div className="page-head">
-        <h1>{t('transactions.title')}</h1>
+        <div className="page-title">
+          <h1>{t('transactions.title')}</h1>
+          <HelpLink topic="history" />
+        </div>
         <div className="page-actions">
           <Link to="/transactions/new" className="btn">
             <Icon name="plus" size={18} /> {t('common.addExpense')}

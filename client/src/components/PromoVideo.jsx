@@ -2,21 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import Icon from './Icon.jsx';
-
-// Phones get the portrait cut, wider screens the landscape one
-const NARROW = '(max-width: 640px)';
-const REDUCED = '(prefers-reduced-motion: reduce)';
-
-function useMedia(query) {
-  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const list = window.matchMedia(query);
-    const update = () => setMatch(list.matches);
-    list.addEventListener('change', update);
-    return () => list.removeEventListener('change', update);
-  }, [query]);
-  return match;
-}
+import { NARROW, REDUCED, useMedia, videoVariant } from '../media.js';
 
 // Looping tour of the app in the visitor's theme and language; it only loads and plays while on screen
 export default function PromoVideo() {
@@ -28,9 +14,7 @@ export default function PromoVideo() {
   const [visible, setVisible] = useState(false);
   // Reduced motion starts paused; the visitor's own choice wins afterwards
   const [paused, setPaused] = useState(reduced);
-  const skin = document.documentElement.dataset.skin || 'ticket';
-  const lang = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'fr';
-  const name = `/video/promo-${skin}-${lang}-${narrow ? 'port' : 'land'}`;
+  const name = `/video/promo-${videoVariant(i18n)}-${narrow ? 'port' : 'land'}`;
 
   useEffect(() => {
     const el = video.current;

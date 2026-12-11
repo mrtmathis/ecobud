@@ -14,6 +14,7 @@ import LanguageToggle from '../components/LanguageToggle.jsx';
 import NotificationSettings from '../components/NotificationSettings.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
 import RecoveryCode from '../components/RecoveryCode.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 export default function Account() {
   const { user, signIn, logout } = useAuth();
@@ -67,7 +68,10 @@ export default function Account() {
           {user.name.charAt(0).toUpperCase()}
         </span>
         <div>
-          <h1>{t('account.title')}</h1>
+          <div className="page-title">
+            <h1>{t('account.title')}</h1>
+            <HelpLink topic="account" />
+          </div>
           <p>
             {user.name} · {user.email}
           </p>

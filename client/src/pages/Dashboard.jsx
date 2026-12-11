@@ -9,6 +9,7 @@ import { errorMessage } from '../messages.js';
 import BudgetHero from '../components/BudgetHero.jsx';
 import DonutChart from '../components/DonutChart.jsx';
 import Icon from '../components/Icon.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -52,7 +53,10 @@ export default function Dashboard() {
   return (
     <main className="dash">
       <header className="dash-head">
-        <h1>{t('dashboard.hello', { name: user.name, context: user.skin })}</h1>
+        <div className="page-title">
+          <h1>{t('dashboard.hello', { name: user.name, context: user.skin })}</h1>
+          <HelpLink topic="dashboard" />
+        </div>
         <p className="dash-date">
           {t('dashboard.dateLine', {
             day: day.charAt(0).toUpperCase() + day.slice(1),

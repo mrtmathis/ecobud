@@ -1119,3 +1119,149 @@ button.danger {
   flex: 1 1 140px;
   min-width: 0;
 }
+
+/* ---------- Help: "?" next to page titles, topic cards, tutorial page ---------- */
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-link {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  border-radius: 50%;
+}
+
+.help-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.help {
+  display: grid;
+  gap: 20px;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-card {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+
+.help-card:hover {
+  transform: translateY(-2px);
+}
+
+.help-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.help-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.help-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 50%;
+}
+
+.help-card-text {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 16px;
+}
+
+.help-card-text strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.help-card-text span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.help-topic {
+  display: grid;
+  gap: 20px;
+}
+
+.help-back {
+  justify-self: start;
+}
+
+.help-video {
+  justify-self: center;
+}
+
+.help-video video {
+  aspect-ratio: 16 / 10;
+}
+
+/* Phone recordings: tall, but never taller than the screen */
+.help-video.portrait {
+  width: auto;
+}
+
+.help-video.portrait video {
+  width: auto;
+  max-width: 100%;
+  height: min(70vh, 640px);
+  aspect-ratio: 468 / 1012;
+}
+
+.help-steps {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.help-steps ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.help-steps li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}

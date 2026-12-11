@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { categoryColor, useCategories } from '../categories.js';
 import { centsToInput, formatCents, nextMonthDay, parseAmount, shiftDay, today } from '../format.js';
 import { errorMessage } from '../messages.js';
+import HelpLink from '../components/HelpLink.jsx';
 
 // Translation key for each field the API can reject
 const fieldMessages = {
@@ -111,7 +112,10 @@ export default function TransactionForm() {
   return (
     <main>
       <div className="page-head">
-        <h1>{title}</h1>
+        <div className="page-title">
+          <h1>{title}</h1>
+          <HelpLink topic="add" />
+        </div>
       </div>
       <form onSubmit={submit} className="form-grid">
         <fieldset className="segmented">

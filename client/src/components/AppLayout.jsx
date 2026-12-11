@@ -46,6 +46,7 @@ export default function AppLayout() {
     { to: '/recurrences', icon: 'repeat', label: t('nav.recurrences') },
     { to: '/recap', icon: 'pie', label: t('nav.recap') },
     { to: '/account', icon: 'user', label: t('nav.account') },
+    { to: '/help', icon: 'help', label: t('nav.help') },
   ];
 
   return (

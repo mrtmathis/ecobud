@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { centsToInput, formatCents, formatMonth, parseAmount, thisMonth } from '../format.js';
 import { errorMessage } from '../messages.js';
 import CategoryLimits from '../components/CategoryLimits.jsx';
+import HelpLink from '../components/HelpLink.jsx';
 
 export default function Budget() {
   const { t } = useTranslation();
@@ -14,7 +15,10 @@ export default function Budget() {
   return (
     <main>
       <div className="page-head">
-        <h1>{t('budget.title')}</h1>
+        <div className="page-title">
+          <h1>{t('budget.title')}</h1>
+          <HelpLink topic="budget" />
+        </div>
         <div className="field">
           <label htmlFor="month">{t('common.month')}</label>
           <input id="month" type="month" value={month} onChange={(e) => e.target.value && setParams({ month: e.target.value })} />
